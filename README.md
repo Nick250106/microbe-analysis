@@ -1,6 +1,6 @@
 # MicroScope 微生物分析網站
 
-網站已匯入 MicrobiomeAnalyst 匯出的阿茲海默症（AD）研究資料，展示 OTU 相對豐度分佈直方圖、菌門組成、Shannon / Observed / Chao1 多樣性，以及 AD / Control 隨機森林分類和預測機率圓餅圖。
+網站已匯入 MicrobiomeAnalyst 匯出的阿茲海默症（AD）研究資料，展示 OTU 相對豐度分佈直方圖、菌門組成、Shannon / Observed / Chao1 多樣性、AD / Control 隨機森林分類與預測機率圓餅圖，並整理研究結論及未來研究建議。
 
 ## 專案結構
 

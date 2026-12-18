@@ -180,6 +180,67 @@
         </article>
       </div>
     </section>
+
+    <section class="research-conclusion" aria-labelledby="conclusionTitle">
+      <div class="section-title conclusion-title">
+        <div>
+          <p class="eyebrow">FINDINGS &amp; NEXT STEPS</p>
+          <h2 id="conclusionTitle">研究結論與未來研究</h2>
+        </div>
+        <span class="dataset-badge">AD × 腸道微生物組</span>
+      </div>
+
+      <div class="conclusion-grid">
+        <article class="card conclusion-card">
+          <div class="conclusion-card-heading">
+            <div class="conclusion-icon">01</div>
+            <div><h3>研究結論</h3><p>依目前樣本資料整理的描述性結果</p></div>
+          </div>
+          <div class="finding-block">
+            <div class="finding-heading"><strong>主要菌門 · Bacillota</strong><span>平均相對豐度</span></div>
+            <div class="group-bar-row">
+              <label>AD</label><div class="finding-track"><span class="ad-fill" style="width:67.72%"></span></div><b>67.72%</b>
+            </div>
+            <div class="group-bar-row">
+              <label>Control</label><div class="finding-track"><span class="control-fill" style="width:69.46%"></span></div><b>69.46%</b>
+            </div>
+            <p class="finding-caption">兩組皆以 Bacillota 為主要菌門，整體比例相近；其他菌門差異仍屬描述性觀察。</p>
+          </div>
+          <div class="finding-block diversity-finding">
+            <div class="finding-heading"><strong>菌種豐富度 · Chao1</strong><span class="p-value">p = 0.75489 · 未達顯著</span></div>
+            <div class="chao1-pair">
+              <div><span>AD 平均</span><strong>25.343</strong></div>
+              <i aria-hidden="true">vs</i>
+              <div><span>Control 平均</span><strong>24.509</strong></div>
+            </div>
+            <p class="finding-caption">目前無法證實兩組的菌種豐富度有所不同。</p>
+          </div>
+          <div class="research-value">
+            <span class="value-mark">↗</span>
+            <p><strong>研究價值</strong>　糞便微生物組可作為探索 AD 與腸道菌相關性的研究材料；目前結果尚不足以確認特定菌種可作為 AD 辨識指標。</p>
+          </div>
+        </article>
+
+        <article class="card future-card">
+          <div class="conclusion-card-heading">
+            <div class="conclusion-icon future-icon">02</div>
+            <div><h3>未來研究建議</h3><p>擴大分析面向並驗證研究結果</p></div>
+          </div>
+          <div class="future-list">
+            <div class="future-item"><span>01</span><div><strong>增加多樣性分析</strong><p>除 Chao1 外加入 Shannon、Simpson 與 Beta diversity。</p></div></div>
+            <div class="future-item"><span>02</span><div><strong>深入分析菌種</strong><p>比較 AD 與對照組在屬（Genus）及種（Species）層級的相對豐度。</p></div></div>
+            <div class="future-item"><span>03</span><div><strong>優化機器學習</strong><p>評估 Random Forest、XGBoost、SVM，並以 SHAP 解釋重要菌種。</p></div></div>
+            <div class="future-item"><span>04</span><div><strong>控制干擾因素</strong><p>納入年齡、性別、飲食及藥物使用等變項。</p></div></div>
+            <div class="future-item"><span>05</span><div><strong>擴大研究驗證</strong><p>增加樣本數並進行外部驗證，評估作為 AD 輔助辨識指標的可行性。</p></div></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="conclusion-summary">
+        <div class="summary-icon">✳</div>
+        <p><strong>總結</strong>　本研究目前發現 AD 組與對照組的主要菌門組成相似，且 Chao1 未呈現顯著差異。未來可透過菌種層級分析與機器學習，探索與 AD 相關的潛在微生物特徵。</p>
+      </div>
+    </section>
   </main>
 
   <div class="toast" id="toast">報告匯出已完成</div>
