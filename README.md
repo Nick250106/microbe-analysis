@@ -42,6 +42,16 @@ python3 -m http.server 8000 --directory docs
 
 瀏覽器開啟 `http://localhost:8000`。使用本地 HTTP 伺服器是為了讓瀏覽器可以載入 `docs/data/microbiome_data.json`。
 
+## 單一檔案離線版本
+
+執行：
+
+```bash
+python3 scripts/build_standalone.py
+```
+
+產生 `microbiome-dashboard-standalone.html`。此檔案已內嵌 CSS、JavaScript、研究 JSON、AD 圖示與隨機森林邏輯，可直接雙擊或拖入瀏覽器開啟，不需要本地伺服器。
+
 ## 更新資料
 
 修改或替換來源的正規化 OTU、metadata、alpha 與菌門結果表後，從專案根目錄執行：
