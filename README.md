@@ -32,6 +32,8 @@ microbe-analysis/
 
 網站預設載入 86 個樣本、53 個由正規化豐度表轉為樣本內相對比例的 OTU 特徵，標籤為 AD 與 Control。菌門組成與 Chao1 組間比較引用 ZIP 中匯出的結果表。`data/processed/AD_ml_table_genus_source.csv` 是先前提供的 genus 層級分析表，供來源追溯；目前儀表板預設使用 ZIP 內的 OTU 數據。
 
+公開儀表板：<https://nick250106.github.io/microbe-analysis/>
+
 ## 啟動網站
 
 由專案根目錄執行：
