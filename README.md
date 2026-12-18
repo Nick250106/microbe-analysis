@@ -60,4 +60,5 @@ python3 scripts/import_microbiome_tables.py
 
 - Zhuang et al., 2018：<https://pubmed.ncbi.nlm.nih.gov/29758946/>
 - NCBI BioProject：<https://www.ncbi.nlm.nih.gov/bioproject/PRJNA554111>
+- 分析流程參考：<https://github.com/hunglinchen2003/16s-microbiome-ml-practice>
 - 研究對象：86 筆糞便微生物組樣本（43 AD / 43 Control）
