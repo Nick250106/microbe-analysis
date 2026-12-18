@@ -55,3 +55,9 @@ python3 scripts/import_microbiome_tables.py
 ## 限制
 
 此專案沒有執行 DNA 萃取、定序、FASTQ 品質控制或按序列相似度進行 OTU 聚類；網站使用 MicrobiomeAnalyst 已篩選、正規化的 OTU 豐度。Alpha 多樣性顯示匯出檔的 Chao1 及由載入特徵計算的 Shannon / Observed。來源資料中的 `Sim_*` 臨床欄位是模擬數值。此資料標籤為 AD / Control，並非 Parkinson / Health；小樣本隨機森林只用於展示研究流程，不是經外部驗證的臨床模型，不能用來診斷或指導治療。
+
+## 資料來源
+
+- Zhuang et al., 2018：<https://pubmed.ncbi.nlm.nih.gov/29758946/>
+- NCBI BioProject：<https://www.ncbi.nlm.nih.gov/bioproject/PRJNA554111>
+- 研究對象：86 筆糞便微生物組樣本（43 AD / 43 Control）
