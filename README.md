@@ -1,6 +1,6 @@
 # MicroScope 微生物分析網站
 
-網站已匯入 MicrobiomeAnalyst 匯出的阿茲海默症（AD）研究資料，展示樣本概況、OTU 豐度、菌門組成、Shannon / Observed / Chao1 多樣性，以及 AD / Control 隨機森林分類示範。
+網站已匯入 MicrobiomeAnalyst 匯出的阿茲海默症（AD）研究資料，展示 OTU 相對豐度分佈直方圖、菌門組成、Shannon / Observed / Chao1 多樣性，以及 AD / Control 隨機森林分類和預測機率圓餅圖。
 
 ## 專案結構
 
@@ -54,4 +54,4 @@ python3 scripts/import_microbiome_tables.py
 
 ## 限制
 
-此專案沒有執行 DNA 萃取、定序、FASTQ 品質控制或 OTU 聚類；使用者提供的是 MicrobiomeAnalyst 已整理及正規化的豐度特徵。Alpha 多樣性顯示匯出檔的 Chao1 及由載入特徵計算的 Shannon / Observed。來源資料中的 `Sim_*` 臨床欄位是模擬數值。小樣本隨機森林只用於展示研究流程，不是經外部驗證的臨床模型，不能用來診斷或指導治療。
+此專案沒有執行 DNA 萃取、定序、FASTQ 品質控制或按序列相似度進行 OTU 聚類；網站使用 MicrobiomeAnalyst 已篩選、正規化的 OTU 豐度。Alpha 多樣性顯示匯出檔的 Chao1 及由載入特徵計算的 Shannon / Observed。來源資料中的 `Sim_*` 臨床欄位是模擬數值。此資料標籤為 AD / Control，並非 Parkinson / Health；小樣本隨機森林只用於展示研究流程，不是經外部驗證的臨床模型，不能用來診斷或指導治療。

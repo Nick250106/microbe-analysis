@@ -217,6 +217,46 @@ function renderComposition(group, level) {
   }).join("");
 }
 
+function renderOtuDistribution() {
+  const { rows, featureNames, labels } = analysis;
+  const feature=document.getElementById("otuSelect").value;
+  document.getElementById("otuLegend").innerHTML=labels.map((label,index)=>
+    `<span><i class="dot" style="background:${colors[index%colors.length]}"></i>${escapeHtml(label)}</span>`
+  ).join("");
+  const bins=[
+    {label:"0%",count:row=>row[feature]===0},
+    {label:">0–0.1%",count:row=>row[feature]>0&&row[feature]<0.001},
+    {label:"0.1–1%",count:row=>row[feature]>=0.001&&row[feature]<0.01},
+    {label:"1–5%",count:row=>row[feature]>=0.01&&row[feature]<=0.05},
+    {label:">5%",count:row=>row[feature]>0.05}
+  ];
+  const counts=labels.map(label=>{
+    const group=rows.filter(row=>row.Group===label);
+    return bins.map(bin=>group.filter(bin.count).length);
+  });
+  const maxCount=Math.max(1,...counts.flat());
+  const axisMax=Math.max(4,Math.ceil(maxCount/4)*4);
+  const W=640,H=230,left=42,right=12,top=12,bottom=42;
+  const plotW=W-left-right,plotH=H-top-bottom,groupWidth=plotW/bins.length,barWidth=25;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" role="img" aria-label="${escapeHtml(microbialLabel(feature))} 相對豐度分佈直方圖">`;
+  for(let tick=0;tick<=4;tick++){
+    const value=axisMax*tick/4,yy=top+plotH-(value/axisMax)*plotH;
+    svg+=`<line x1="${left}" y1="${yy}" x2="${W-right}" y2="${yy}" stroke="#edf1f0"/><text x="${left-8}" y="${yy+3}" text-anchor="end" font-size="8" fill="#9da8b1">${Math.round(value)}</text>`;
+  }
+  bins.forEach((bin,binIndex)=>{
+    const center=left+groupWidth*(binIndex+.5);
+    labels.forEach((label,labelIndex)=>{
+      const count=counts[labelIndex][binIndex];
+      const height=count/axisMax*plotH;
+      const x=center+(labelIndex-(labels.length-1)/2)*(barWidth+3)-barWidth/2;
+      const y=top+plotH-height;
+      svg+=`<rect x="${x}" y="${y}" width="${barWidth}" height="${height}" rx="3" fill="${colors[labelIndex%colors.length]}"><title>${escapeHtml(label)}: ${count} samples</title></rect>`;
+    });
+    svg+=`<text x="${center}" y="${H-17}" text-anchor="middle" font-size="8" fill="#7f8d98">${bin.label}</text>`;
+  });
+  document.getElementById("otuDistributionChart").innerHTML=svg+"</svg>";
+}
+
 function renderTaxa() {
   const { rows, featureNames, labels } = analysis;
   const means = featureNames.map(name => {
@@ -270,9 +310,15 @@ function renderPrediction() {
   const prediction=analysis.allPredictions[Number(document.getElementById("predictionSelect").value)||0];
   if (!prediction) return;
   const values=analysis.labels.map(label=>({label,probability:prediction.probabilities[label]}));
+  const firstPercent=values[0].probability*100;
+  const firstAngle=values[0].probability*360;
+  const pieLabel=values.map(item=>`${item.label} ${(item.probability*100).toFixed(1)}%`).join(", ");
   document.getElementById("predictionResult").innerHTML=`
     <div class="prediction-summary"><span>預測分類</span><strong>${escapeHtml(prediction.predicted)}</strong><small>${prediction.row.Group?`實際標籤：${escapeHtml(prediction.row.Group)}`:"未提供實際標籤"}</small></div>
-    <div class="probability-list">${values.map((item,index)=>`<div class="probability-row"><label>${escapeHtml(item.label)}</label><div class="bar-track"><div class="bar-fill ${index===1?"blue":""}" style="width:${item.probability*100}%"></div></div><b>${(item.probability*100).toFixed(1)}%</b></div>`).join("")}</div>`;
+    <div class="prediction-visuals">
+      <div class="probability-pie" role="img" aria-label="預測機率：${escapeHtml(pieLabel)}" style="background:conic-gradient(${colors[0]} 0deg ${firstAngle}deg,${colors[1]} ${firstAngle}deg 360deg)"><div class="pie-center"><strong>${firstPercent.toFixed(0)}%</strong><small>${escapeHtml(values[0].label)}</small></div></div>
+      <div class="probability-list">${values.map((item,index)=>`<div class="probability-row"><label><i class="dot" style="background:${colors[index%colors.length]}"></i>${escapeHtml(item.label)}</label><div class="bar-track"><div class="bar-fill ${index===1?"blue":""}" style="width:${item.probability*100}%"></div></div><b>${(item.probability*100).toFixed(1)}%</b></div>`).join("")}</div>
+    </div>`;
 }
 
 function updateDashboard(records, uploaded = false) {
@@ -308,10 +354,14 @@ function renderDashboard() {
   };
   document.getElementById("groupSelect").onchange=renderSelectedComposition;
   document.getElementById("compositionLevel").onchange=renderSelectedComposition;
+  const otuSelect=document.getElementById("otuSelect");
+  otuSelect.innerHTML=featureNames.map(name=>`<option value="${escapeHtml(name)}">${escapeHtml(microbialLabel(name))}</option>`).join("");
+  otuSelect.onchange=renderOtuDistribution;
   document.querySelectorAll("#metricSwitch button[data-metric='Chao1']").forEach(button=>{
     button.disabled=!rows.every(row=>Number.isFinite(Number(row.Chao1)));
   });
   renderSelectedComposition();
+  renderOtuDistribution();
   renderTaxa();
   renderBiomarkers();
   drawBoxplot("Shannon");

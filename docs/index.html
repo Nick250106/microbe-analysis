@@ -100,6 +100,18 @@
       </article>
     </section>
 
+    <section class="otu-analysis-grid">
+      <article class="card otu-distribution-card">
+        <div class="card-head">
+          <div><h3>OTU 相對豐度分佈</h3><p>各組樣本在不同豐度區間的數量</p></div>
+          <select id="otuSelect" aria-label="選擇 OTU"></select>
+        </div>
+        <div class="chart-legend" id="otuLegend"></div>
+        <div class="otu-histogram" id="otuDistributionChart"></div>
+        <p class="otu-analysis-note">相對豐度以每個樣本內該 OTU 的正規化豐度除以該樣本所有 OTU 豐度總和計算。</p>
+      </article>
+    </section>
+
     <section class="lower-grid">
       <article class="card taxa-card">
         <div class="card-head">
@@ -127,13 +139,13 @@
       </div>
       <div class="pipeline-steps">
         <article class="pipeline-step"><span class="step-number">01</span><div><h3>樣本與定序</h3><p>收集樣本、DNA 萃取與高通量定序。原始 FASTQ 品質控制需在外部流程完成。</p></div><span class="step-state pending">需原始序列</span></article>
-        <article class="pipeline-step"><span class="step-number">02</span><div><h3>OTU / 菌種特徵</h3><p>讀取已整理的正規化豐度表；此研究匯出表包含 53 個 OTU 特徵。</p></div><span class="step-state ready">已載入表格</span></article>
-        <article class="pipeline-step"><span class="step-number">03</span><div><h3>訓練與測試</h3><p>依組別分層切分資料，僅使用菌種特徵訓練隨機森林，臨床模擬欄位不納入。</p></div><span class="step-state ready">隨機森林</span></article>
-        <article class="pipeline-step"><span class="step-number">04</span><div><h3>預測與評估</h3><p>以保留測試集評估準確率，並顯示測試樣本的類別機率。</p></div><span class="step-state ready">測試集驗證</span></article>
+        <article class="pipeline-step"><span class="step-number">02</span><div><h3>OTU 聚類與豐度</h3><p>OTU 是按序列相似度聚成的微生物特徵。本研究匯入平台已篩選的 53 個 OTU；本站沒有原始序列，無法重新聚類。</p></div><span class="step-state ready">已匯入 OTU 表</span></article>
+        <article class="pipeline-step"><span class="step-number">03</span><div><h3>訓練與測試</h3><p>以 53 個 OTU 相對豐度為特徵，分層切分 80/20 訓練 / 測試集；隨機森林預測本資料的 AD / Control 標籤。</p></div><span class="step-state ready">隨機森林</span></article>
+        <article class="pipeline-step"><span class="step-number">04</span><div><h3>預測與評估</h3><p>顯示保留測試集準確率、樣本預測標籤與各類別機率圓餅圖。</p></div><span class="step-state ready">測試集驗證</span></article>
       </div>
       <div class="pipeline-grid">
         <article class="card model-card">
-          <div class="card-head"><div><h3>分類模型評估</h3><p id="modelDescription">以菌種相對豐度訓練的隨機森林；固定種子分層切分</p></div>          <label class="upload-button" for="csvUpload">上傳 CSV / JSON</label><input id="csvUpload" type="file" accept=".csv,.json,text/csv,application/json" /></div>
+          <div class="card-head"><div><h3>分類模型評估</h3><p id="modelDescription">以 OTU 相對豐度訓練的隨機森林</p></div><label class="upload-button" for="csvUpload">上傳 CSV / JSON</label><input id="csvUpload" type="file" accept=".csv,.json,text/csv,application/json" /></div>
           <div class="model-metrics" id="modelMetrics"><div class="metric-placeholder">正在分析資料…</div></div>
           <div class="model-note">注意：此示範資料的臨床欄位標示為模擬值；小樣本模型僅供研究流程展示，不可用於疾病診斷。</div>
           <div class="upload-error" id="uploadError" role="alert"></div>
