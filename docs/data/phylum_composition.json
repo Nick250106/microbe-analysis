@@ -1,0 +1,22 @@
+[
+  {
+    "Taxa": "Bacillota",
+    "Abundance": 129389,
+    "Percentage": 73.16
+  },
+  {
+    "Taxa": "Pseudomonadota",
+    "Abundance": 26901,
+    "Percentage": 15.21
+  },
+  {
+    "Taxa": "Actinomycetota",
+    "Abundance": 16076,
+    "Percentage": 9.09
+  },
+  {
+    "Taxa": "Bacteroidota",
+    "Abundance": 4497,
+    "Percentage": 2.54
+  }
+]
