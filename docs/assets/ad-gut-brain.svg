@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" fill="none">
+  <defs>
+    <linearGradient id="brain" x1="258" y1="42" x2="451" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7DDBF"/>
+      <stop offset="1" stop-color="#E9B8A0"/>
+    </linearGradient>
+    <linearGradient id="gut" x1="207" y1="226" x2="376" y2="370" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D2E5D6"/>
+      <stop offset="1" stop-color="#9FC7B5"/>
+    </linearGradient>
+    <linearGradient id="nerve" x1="318" y1="170" x2="327" y2="283" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D99878"/>
+      <stop offset="1" stop-color="#72AA93"/>
+    </linearGradient>
+    <filter id="shadow" x="125" y="12" width="399" height="376" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <ellipse cx="327" cy="346" rx="146" ry="22" fill="#6D8F80" fill-opacity=".12" filter="url(#shadow)"/>
+  <circle cx="337" cy="186" r="151" fill="#fff" fill-opacity=".26"/>
+  <circle cx="337" cy="186" r="127" stroke="#fff" stroke-opacity=".48" stroke-dasharray="2 8"/>
+
+  <g stroke="#91BBA8" stroke-opacity=".58" stroke-width="1.5">
+    <path d="m99 118 48-31 45 21 38-41M122 203l47-31 44 24 26-36M414 45l39 33 55-7 32 30M433 120l42 35 49-9 37 31M387 321l42 21 44-28 45 14"/>
+    <path d="m94 281 40-27 53 16 26-35M485 234l44-23 42 21 28-28"/>
+  </g>
+  <g fill="#A4C8B6">
+    <circle cx="99" cy="118" r="4"/><circle cx="147" cy="87" r="3"/><circle cx="192" cy="108" r="4"/><circle cx="230" cy="67" r="3"/>
+    <circle cx="122" cy="203" r="3"/><circle cx="169" cy="172" r="4"/><circle cx="213" cy="196" r="3"/><circle cx="239" cy="160" r="4"/>
+    <circle cx="414" cy="45" r="3"/><circle cx="453" cy="78" r="4"/><circle cx="508" cy="71" r="3"/><circle cx="540" cy="101" r="4"/>
+    <circle cx="433" cy="120" r="4"/><circle cx="475" cy="155" r="3"/><circle cx="524" cy="146" r="4"/><circle cx="561" cy="177" r="3"/>
+    <circle cx="387" cy="321" r="4"/><circle cx="429" cy="342" r="3"/><circle cx="473" cy="314" r="4"/><circle cx="518" cy="328" r="3"/>
+    <circle cx="94" cy="281" r="3"/><circle cx="134" cy="254" r="4"/><circle cx="187" cy="270" r="3"/><circle cx="213" cy="235" r="4"/>
+  </g>
+
+  <g>
+    <path d="M325 58c-14-20-44-24-62-8-20-9-44 4-47 26-22 5-33 30-22 50-16 17-11 45 10 55-5 24 14 45 38 44 12 20 40 22 55 5 17 10 39 3 47-14V84c-5-11-11-20-19-26Z" fill="url(#brain)" stroke="#D7A18B" stroke-width="2"/>
+    <path d="M325 58c14-20 44-24 62-8 20-9 44 4 47 26 22 5 33 30 22 50 16 17 11 45-10 55 5 24-14 45-38 44-12 20-40 22-55 5-17 10-39 3-47-14V84c5-11 11-20 19-26Z" fill="url(#brain)" stroke="#D7A18B" stroke-width="2"/>
+    <path d="M325 59v155M325 86c-15-17-35-16-47-3-13 13-9 34 4 42-19 10-19 36-2 46 12 7 28 3 36-8M325 108c16-15 35-11 43 2 7 12 3 27-9 34 18 7 24 28 12 42-9 11-26 13-38 3M279 62c-7 13-3 25 7 31M382 60c8 11 4 24-6 31M253 104c12 2 20 11 21 22M398 99c-13 3-18 12-17 25M247 159c12-8 24-5 31 4M403 159c-12-8-24-5-31 4M284 194c4-9 14-14 24-11M368 193c-6-10-17-13-28-9" stroke="#BD806E" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M307 213c4 19 6 34 4 49l-8 20M342 213c-4 18-5 34-3 49l9 20" stroke="url(#nerve)" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <path d="M309 267c-16-16-42-9-45 12-20 5-24 30-8 42-9 19 8 39 28 34 12 16 37 14 45-4 13 9 32 4 37-11 22 0 32-25 16-40 10-18-5-39-25-37-10-16-33-16-43 0-2 2-4 3-5 4Z" fill="url(#gut)" stroke="#76A88F" stroke-width="2"/>
+  <path d="M285 282c15 7 11 23-2 28-14 5-14 21 0 26 12 5 26-4 25-16-1-12 12-17 22-11 12 7 9 22-2 27M340 273c-10 8-8 19 3 23 12 4 16 16 7 24-8 7-5 19 5 21M264 320c9-7 20-8 28-3M362 302c-8-3-15-1-20 6" stroke="#5C967A" stroke-width="3" stroke-linecap="round"/>
+
+  <g stroke="#76A88F" stroke-width="2" stroke-linecap="round">
+    <path d="M226 304c-13-9-20 6-9 14 9 7 23-3 13-12-7-6-15 1-10 7"/>
+    <path d="M389 288c12-13 22 1 11 11-9 8-24 0-15-10 6-7 15-2 11 5"/>
+    <path d="M249 357c-6-13 9-18 15-6 5 10-7 21-14 12-5-7 2-14 8-10"/>
+    <path d="M374 347c11-10 21 3 10 11-9 7-21-2-13-10 6-5 13 0 9 6"/>
+  </g>
+  <g fill="#D99C6F">
+    <circle cx="234" cy="276" r="4"/><circle cx="390" cy="319" r="4"/><circle cx="275" cy="358" r="3"/><circle cx="350" cy="258" r="3"/>
+  </g>
+  <g fill="#7DAFA0">
+    <circle cx="218" cy="339" r="3"/><circle cx="402" cy="271" r="3"/><circle cx="304" cy="254" r="3"/><circle cx="371" cy="366" r="3"/>
+  </g>
+
+  <path d="M260 228c-26 18-35 42-31 68M391 221c23 17 32 39 28 62" stroke="#D3A27D" stroke-width="1.5" stroke-dasharray="3 7"/>
+  <circle cx="228" cy="296" r="5" fill="#fff" stroke="#D9A982" stroke-width="2"/>
+  <circle cx="419" cy="286" r="5" fill="#fff" stroke="#D9A982" stroke-width="2"/>
+</svg>
